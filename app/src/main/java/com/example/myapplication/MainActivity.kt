@@ -47,7 +47,6 @@ fun NammaHomeStayApp() {
                 .fillMaxSize()
                 .background(Color(0xFFF0F4F7))
         ) {
-            // Explicitly using maxWidth from the scope
             val isWide = maxWidth > 800.dp
             
             if (isWide) {
@@ -81,7 +80,6 @@ fun NammaHomeStayApp() {
 fun LeftPanel(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
-            .fillMaxHeight()
             .background(Color(0xFF003D3D))
             .padding(40.dp)
     ) {
@@ -101,7 +99,7 @@ fun LeftPanel(modifier: Modifier = Modifier) {
             lineHeight = 28.sp
         )
         
-        Spacer(modifier = Modifier.weight(1f))
+        Spacer(modifier = Modifier.height(48.dp))
         
         Card(
             shape = RoundedCornerShape(20.dp),
@@ -176,7 +174,6 @@ fun RightPanel(
 ) {
     Box(
         modifier = modifier
-            .fillMaxHeight()
             .padding(40.dp),
         contentAlignment = Alignment.Center
     ) {
