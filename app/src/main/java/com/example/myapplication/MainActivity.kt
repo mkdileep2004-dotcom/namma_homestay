@@ -14,6 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -40,15 +41,16 @@ fun NammaHomeStayApp() {
     var checkInDate by remember { mutableStateOf("October 24, 2024") }
     var isConfirmed by remember { mutableStateOf(false) }
 
+    val configuration = LocalConfiguration.current
+    val isWide = configuration.screenWidthDp.dp > 800.dp
+
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-        BoxWithConstraints(
+        Box(
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
                 .background(Color(0xFFF0F4F7))
         ) {
-            val isWide = maxWidth > 800.dp
-            
             if (isWide) {
                 Row(modifier = Modifier.fillMaxSize()) {
                     LeftPanel(modifier = Modifier.weight(1.1f))
